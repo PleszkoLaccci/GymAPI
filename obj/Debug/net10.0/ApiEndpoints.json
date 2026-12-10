@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "ContainingType": "GymAPI.Controllers.LessonsController",
+    "Method": "NewLesson",
+    "RelativePath": "lessons/newLesson",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "addLessonDTO",
+        "Type": "GymAPI.DTOS.AddLessonDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "GymAPI.Models.Lesson",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  }
+]

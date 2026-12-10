@@ -1,4 +1,5 @@
-
+using GymAPI.Models;
+using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 
 namespace GymAPI
@@ -8,6 +9,9 @@ namespace GymAPI
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
+            builder.Services.AddDbContext<GymdbContext>(options =>
+            options.UseMySQL(builder.Configuration.GetConnectionString("Mysql")));
 
             // Add services to the container.
 
