@@ -35,15 +35,15 @@ namespace GymAPI.Controllers
 
                 return StatusCode(201, new
                 {
-                    message = "fasza",
-                    lessonId = lesson.Id
+                    message = "Uj targy letrehozva",
+                    result = lesson
                 });
             }
             catch (Exception)
             {
                 return StatusCode(404, new
                 {
-                    message = "nem jo gec"
+                    message = "Nem sikerult felvinni az uj targyat"
                 });
             }
         }
@@ -59,12 +59,13 @@ namespace GymAPI.Controllers
             {
                 return StatusCode(404, new
                 {
-                    message = "nem jo gec"
+                    message = "Nem sikerult lekerdezni a targyakat",
+                    result = (object?)null
                 });
             }
         }
-        [HttpGet("/lessons/byId/{id}")]
-        public async Task<IActionResult> GetLessonById(Guid id)
+        [HttpGet("/lessons/byId")]
+        public async Task<IActionResult> GetLessonById([FromQuery] Guid id)
         {
             try
             {
@@ -73,16 +74,22 @@ namespace GymAPI.Controllers
                 {
                     return StatusCode(404, new
                     {
-                        message = "valami nem jo gec"
+                        message = "Targy nem talalhato",
+                        result = (object?)null
                     });
                 }
-                return Ok(lesson);
+                return Ok(new
+                {
+                    message = "Targy lekerdezve",
+                    result = lesson
+                });
             }
             catch (Exception)
             {
                 return StatusCode(500, new
                 {
-                    message = "nem jo gec"
+                    message = "Hiba tortent",
+                    result = (object?)null
                 });
             }
         }
@@ -97,7 +104,8 @@ namespace GymAPI.Controllers
                 {
                     return StatusCode(404, new
                     {
-                        message = "valami nem jo gec"
+                        message = "Targy nem talalhato",
+                        result = (object?)null
                     });
                 }
                 else
@@ -109,8 +117,8 @@ namespace GymAPI.Controllers
                     await adatbazis.SaveChangesAsync();
                     return Ok(new
                     {
-                        message = "fasza",
-                        lesson = lesson
+                        message = "Targy frissitve",
+                        result = lesson
                     });
                 }
 
@@ -119,7 +127,8 @@ namespace GymAPI.Controllers
             {
                 return StatusCode(404, new
                 {
-                    message = "nem jo gec"
+                    message = "Nem sikerult frissiteni a targyat",
+                    result = (object?)null
                 });
             }
         }
@@ -133,7 +142,8 @@ namespace GymAPI.Controllers
                 {
                     return StatusCode(404, new
                     {
-                        message = "valami nem jo gec"
+                        message = "Targy nem talalhato",
+                        result = (object?)null
                     });
                 }
                 else
@@ -142,7 +152,7 @@ namespace GymAPI.Controllers
                     await adatbazis.SaveChangesAsync();
                     return Ok(new
                     {
-                        message = "fasza"
+                        message = "Targy torolve"
                     });
                 }
             }
@@ -150,7 +160,8 @@ namespace GymAPI.Controllers
             {
                 return StatusCode(404, new 
                 {
-                    message = "nem jo gec"
+                    message = "Nem sikerult torolni a targyat",
+                    result = (object?)null
                 });
             }
         }

@@ -29,7 +29,8 @@ namespace GymAPI.Controllers
                 {
                     return NotFound(new 
                     {
-                        message = "nemfasza"
+                        message = "Member vagy lesson nem talalhato",
+                        result = (object?)null
                     });
                 }
 
@@ -38,7 +39,8 @@ namespace GymAPI.Controllers
 
                 return StatusCode(201, new 
                 {
-                    message = "fasza" 
+                    message = "Jelentkezes felveve" ,
+                    result = lesson
                 });
             }
 
@@ -46,7 +48,8 @@ namespace GymAPI.Controllers
             {
                 return StatusCode(500, new 
                 {
-                    message = "valami nem jo gec"
+                    message = "Hiba tortent",
+                    result = (object?)null
                 });
             }
         }
@@ -61,21 +64,24 @@ namespace GymAPI.Controllers
                 {
                     return NotFound(new
                     {
-                        message = "nemfasza"
+                        message = "Member vagy lesson nem talalhato",
+                        result = (object?)null
                     });
                 }
                 member.Lessons.Remove(lesson);
                 await adatbazis.SaveChangesAsync();
                 return Ok(new
                 {
-                    message = "fasza"
+                    message = "Jelentkezes torolve",
+                    result = lesson
                 });
             }
             catch (Exception)
             {
                 return StatusCode(500, new
                 {
-                    message = "valami nem jo gec"
+                    message = "Hiba tortent",
+                    result = (object?)null
                 });
             }
         }
@@ -85,13 +91,18 @@ namespace GymAPI.Controllers
             try
             {
                 var members = await adatbazis.Members.Include(m => m.Lessons).ToListAsync();
-                return Ok(members);
+                return Ok(new
+                {
+                    message = "Minden member es targy lekerdezve",
+                    result = members
+                });
             }
             catch (Exception)
             {
                 return StatusCode(500, new
                 {
-                    message = "valami nem jo gec"
+                    message = "Hiba tortent",
+                    result = (object?)null
                 });
             }
         }
@@ -106,16 +117,22 @@ namespace GymAPI.Controllers
                 {
                     return StatusCode(404, new
                     {
-                        message = "nem jo gec valami"
+                        message = "Member nem talalhato",
+                        result = (object?)null
                     });
                 }
-                return Ok(member);
+                return Ok(new
+                {
+                    message = "Member es targy lekerdezve",
+                    result = member
+                });
             }
             catch (Exception)
             {
                 return StatusCode(500, new
                 {
-                    message = "valami nem jo gec"
+                    message = "Hiba tortent",
+                    result = (object?)null
                 });
             }
         }
