@@ -1,0 +1,16 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "GymAPI | v1",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://localhost:7114"
+    },
+    {
+      "url": "http://localhost:5045"
+    }
+  ],
+  "paths": { }
+}
