@@ -109,7 +109,8 @@ namespace GymAPI.Controllers
                     await adatbazis.SaveChangesAsync();
                     return Ok(new
                     {
-                        message = "fasza"
+                        message = "fasza",
+                        lesson = lesson
                     });
                 }
 
